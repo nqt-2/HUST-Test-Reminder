@@ -7,3 +7,4 @@ backend/data/
 *.db
 node_modules/
 example/
+admin_cmd.txt
