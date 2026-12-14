@@ -1,0 +1,16 @@
+[Unit]
+Description=HUST Test Reminder Backend & Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/HUST-Test-Reminder/backend
+EnvironmentFile=/home/pi/HUST-Test-Reminder/backend/.env
+ExecStart=/home/pi/HUST-Test-Reminder/backend/.venv/bin/python -m app.main
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

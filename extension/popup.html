@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HUST Test Reminder</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 340px;
+        margin: 0;
+        padding: 14px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 13px;
+        color: #1f2937;
+        background: #f9fafb;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        color: #b91c1c;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #374151;
+      }
+      input {
+        width: 100%;
+        padding: 7px 9px;
+        margin-bottom: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      input:focus {
+        outline: none;
+        border-color: #b91c1c;
+      }
+      button {
+        width: 100%;
+        padding: 9px 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+        background: #b91c1c;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: #991b1b;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      #status {
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        line-height: 1.45;
+        display: none;
+        white-space: pre-line;
+      }
+      #status.info {
+        display: block;
+        background: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+      }
+      #status.success {
+        display: block;
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+      }
+      #status.error {
+        display: block;
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>⏰ HUST Test Reminder</h1>
+
+    <label for="backendUrl">Backend URL</label>
+    <input id="backendUrl" type="url" placeholder="http://localhost:8000" />
+
+    <label for="syncToken">Sync Token (lấy từ /start trên Telegram)</label>
+    <input id="syncToken" type="password" placeholder="Dán sync_token của bạn..." />
+
+    <button id="syncBtn" type="button">🔄 Quét & Đồng bộ trang này</button>
+
+    <div id="status"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

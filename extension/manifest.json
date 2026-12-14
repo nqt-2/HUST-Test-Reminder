@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "HUST Test Reminder",
+  "version": "1.0.0",
+  "description": "Quét hạn bài kiểm tra từ LMS HUST & FaMI Số hóa và đồng bộ nhắc lịch qua Telegram Bot.",
+  "permissions": ["storage", "activeTab", "tabs", "scripting"],
+  "host_permissions": [
+    "https://lms.hust.edu.vn/*",
+    "https://fami.hust.edu.vn/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HUST Test Reminder"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lms.hust.edu.vn/*",
+        "https://fami.hust.edu.vn/sohoa/*"
+      ],
+      "js": [
+        "parsers/lmsParser.js",
+        "parsers/famiParser.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
