@@ -26,7 +26,7 @@ Yêu cầu: **Python 3.11+**.
 
 **Trên Windows (PowerShell):**
 ```powershell
-git clone <link-repo-nay>
+git clone https://github.com/nqt-2/HUST-Test-Reminder.git
 cd HUST-Test-Reminder\backend
 python -m venv .venv
 .\.venv\Scripts\pip.exe install -r requirements.txt
@@ -71,41 +71,3 @@ Backend sẽ chạy tại `http://localhost:8000`. Sau khi chạy xong, mở Tel
   - Bấm vào icon Extension → bấm **🔄 Quét & Đồng bộ trang này**.
 
 Sau khi đồng bộ xong, gõ **`/list`** trên Telegram để xem toàn bộ lịch kiểm tra sắp tới.
-
----
-
-## 3. Chạy kiểm thử (Dành cho lập trình viên)
-
-- **Backend (`pytest`):**
-  ```powershell
-  $env:PYTHONPATH="backend"
-  .\backend\.venv\Scripts\python.exe -m pytest backend\tests -v
-  ```
-- **Extension Parsers (`node --test`):**
-  *(Cần các file HTML mẫu đặt trong thư mục `example/` — thư mục này không được đẩy lên Git vì chứa dữ liệu cá nhân.)*
-  ```powershell
-  npm install
-  npm test
-  ```
-
----
-
-## 4. Public Backend ra Internet bằng Cloudflare Tunnel (`cloudflared`)
-
-Mặc định Backend chỉ truy cập được trong mạng nội bộ (`http://localhost:8000` hoặc IP LAN). Nếu bạn muốn đồng bộ từ mạng Wi-Fi trường hoặc chia sẻ server cho bạn bè dùng chung mà **không cần mở port router / không cần IP tĩnh**, hãy dùng **Cloudflare Tunnel** (miễn phí, có sẵn HTTPS):
-
-### Cách 1: Dùng link tạm nhanh (Quick Tunnel — không cần tên miền)
-Cài [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) trên máy chủ đang chạy Backend, sau đó chạy:
-```bash
-cloudflared tunnel --url http://localhost:8000
-```
-Cloudflare sẽ cấp ngay một địa chỉ dạng `https://<random-name>.trycloudflare.com`. Dán link này vào ô **Backend URL** trong Chrome Extension là dùng được từ mọi nơi. *(Lưu ý: link này sẽ đổi mỗi lần chạy lại lệnh.)*
-
-### Cách 2: Dùng tên miền cố định (Named Tunnel — khuyến nghị để chạy lâu dài)
-1. Đăng nhập [Cloudflare Zero Trust](https://one.dash.cloudflare.com/) (gói Free) → **Networks → Tunnels → Create a tunnel** (chọn **Cloudflared**).
-2. Đặt tên tunnel (ví dụ `hust-reminder`), copy lệnh cài service `cloudflared` mà Cloudflare hiển thị và chạy trên máy chủ của bạn.
-3. Ở tab **Public Hostname**, tạo 1 route mới:
-   - **Subdomain / Domain:** ví dụ `reminder.yourdomain.com`
-   - **Service Type:** `HTTP`
-   - **URL:** `localhost:8000`
-4. Từ giờ bạn (và bạn bè) chỉ cần điền `https://reminder.yourdomain.com` vào ô **Backend URL** của Chrome Extension, mỗi người tự nhắn `/start` cho Telegram Bot để lấy `Sync Token` riêng và sử dụng độc lập.
